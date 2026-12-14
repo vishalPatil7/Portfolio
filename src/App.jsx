@@ -1,53 +1,46 @@
-import { motion } from "framer-motion";
-import Navbar from "./components/Navbar";
-import TechStack from "./components/TechStack";
-import Hero from "./components/Hero";
-import Experience from "./components/Experience";
-import About from "./components/About";
+import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import { Hero, Nav } from "./components/Hero";
+import HowIWork from "./components/HowIWork";
 import Projects from "./components/Projects";
-import Marquee from "./components/Marquee";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import Experience from "./components/Work";
+import { Contact, Footer } from "./components/Closing";
 
+// Page order: my name and role, experience, projects, how I work, contact.
+// Nothing else.
 export default function App() {
+  // Eased, inertial scrolling for mouse wheels and trackpads. Touch scrolling
+  // stays native, and visitors who ask for reduced motion get the browser default.
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const lenis = new Lenis({ lerp: 0.11, anchors: true });
+    let frame = requestAnimationFrame(function loop(time) {
+      lenis.raf(time);
+      frame = requestAnimationFrame(loop);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <motion.div
-      className="relative overflow-hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
-      {/* Noise layer */}
-      <div className="noisy" />
-      <Navbar />
-
-      <main>
-        <div className="relative">
-          <Hero />
-
-          {/* subtle teal/blue gradient between Hero and Experience suitable for #090f16 background */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] md:w-[70vw] h-[600px] md:h-[800px] bg-gradient-to-r from-blue-700/20 via-purple-600/30 to-blue-700/20 blur-[140px] opacity-68 rounded-full pointer-events-none -z-10" />
-          <Experience />
-        </div>
-        <About />
+    // reducedMotion="user": animations are skipped for visitors who ask their OS for less motion.
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="skip-link btn-red">
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Experience />
+        <Projects />
+        <HowIWork />
+        <Contact />
       </main>
-
-      <div className="relative">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] md:w-[70vw] h-[600px] md:h-[800px] bg-gradient-to-r from-cyan-800 via-purple-600/30 to-pink-700/20 blur-[140px]  rounded-full pointer-events-none -z-10" />
-
-        <main>
-          <Projects />
-        </main>
-
-        {/* Marquee is full-bleed, outside max-w container */}
-        <Marquee />
-
-        <main>
-          <Contact />
-        </main>
-      </div>
-
       <Footer />
-    </motion.div>
+    </MotionConfig>
   );
 }
