@@ -15,7 +15,7 @@ const CONTACT = [
   { label: "LinkedIn", value: "Vishal Patil", href: LINKS.linkedin, external: true },
   { label: "GitHub", value: "vishalPatil7", href: LINKS.github, external: true },
   { label: "Résumé", value: "Open the PDF", href: LINKS.resume, external: true },
-];
+].filter((item) => item.href); // a row with no link is left out, not shown broken
 
 // [ 04 ] The red card: a two-word heading and the four links.
 // It arrives narrower and widens to the same width as the other cards as you scroll.

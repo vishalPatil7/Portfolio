@@ -141,3 +141,4 @@ vite.config.ts.timestamp-*
 # Local working files: never publish
 resume-preview.*
 .claude/
+.env.example

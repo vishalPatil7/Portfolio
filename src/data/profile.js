@@ -7,8 +7,10 @@ export const LINKS = {
   email: "vishalypat@gmail.com",
   github: "https://github.com/vishalPatil7",
   linkedin: "https://www.linkedin.com/in/vishal-patil-2a2719101/",
-  resume:
-    "https://drive.google.com/file/d/1InBvoQ231mHop_lbKm3iT0hYTpSdsWMc/view?usp=sharing",
+  // The résumé link comes from the environment, so it can change without a
+  // code change: VITE_RESUME_URL in .env locally, and in the host's build
+  // settings for the deployed site. See .env.example.
+  resume: import.meta.env.VITE_RESUME_URL,
 };
 
 // Numbered sections. The count shows in each header as [ 02 / 04 ].
